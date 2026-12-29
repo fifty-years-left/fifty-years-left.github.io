@@ -24,10 +24,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #c98b3c;outline-offse
 .pct{font-size:35px;font-variant-numeric:tabular-nums;margin-top:16px;white-space:nowrap}
 .left{font-size:17px;font-variant-numeric:tabular-nums}
 .note{font-size:14px;color:#6b5138}
-#hello{white-space:pre-line;margin-bottom:10px}#msg{min-height:58px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-top:8px}
+#hello,#msg{white-space:pre-line}#hello{margin-bottom:10px}#msg{min-height:58px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-top:8px}
 section{border-top:1px solid #d9c8b2;margin-top:36px;padding-top:32px}
 section .ring{width:170px;margin:18px auto 12px}
-#url{font-size:13px;word-break:break-all;margin-top:12px;text-align:left}
+#url{white-space:pre-line;font-size:13px;word-break:break-all;margin-top:12px;text-align:left}
 [hidden]{display:none!important}
 </style></head><body><main>
 <div id="start">
@@ -80,13 +80,13 @@ function run(hello){$('start').hidden=true;$('run').hidden=false;$('hello').text
  const e=endOf(st.t);$('end').textContent=`完了予定 ${e.getFullYear()}年${e.getMonth()+1}月${e.getDate()}日`;
  const y=Math.min(Y,new Date().getFullYear()-1985);draw($('c4'),0,true);draw($('c3'),y);$('tk').textContent=y<Y?`約${y*2}% ／ 残り およそ${Y-y}年`:'およそ50年、読み込みました。';
  tick();setInterval(tick,100);save();window.scrollTo(0,0)}
-$('f').onsubmit=e=>{e.preventDefault();st={n:$('n').value.trim()||'名もなき苗木',t:Date.now()};run(`「${st.n}」の読み込みをはじめました。`)};
-const M=['早送りは、ありません。','押しても、木は伸びません。','いま、少し伸びました。押したからではありません。','課金しても、早くなりません。','木は、あなたを急かしません。','早くはできません。早くはじめることなら、できます。'];
-let k=0;$('ff').onclick=()=>{$('msg').textContent=M[Math.min(k++,M.length-1)]};
+$('f').onsubmit=e=>{e.preventDefault();st={n:$('n').value.trim()||'名もなき苗木',t:Date.now()};run(`「${st.n}」の${st.n.length>4?'\n':''}読み込みをはじめました。`)};
+const M=['早送りは、ありません。','押しても、木は伸びません。','いま、少し伸びました。\n押したからではありません。','課金しても、早くなりません。','木は、あなたを急かしません。','早くはできません。\n早くはじめることなら、できます。'];
+let k=0;$('ff').onclick=()=>{$('msg').innerText=M[Math.min(k++,M.length-1)]};
 $('give').onclick=async()=>{const u=location.href.split('#')[0]+'#'+new URLSearchParams({n:st.n,t:st.t,h:1});$('url').hidden=false;
  let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
- $('url').textContent=(ok?'リンクをコピーしました。託したい人に送ってください。 ':'このリンクを、託したい人に送ってください。 ')+u};
+ $('url').textContent=(ok?'リンクをコピーしました。\n託したい人に送ってください。 ':'このリンクを、託したい人に送ってください。 ')+u};
 const h=new URLSearchParams(location.hash.slice(1)),ht=+h.get('t'),old=load();
 if(ht>1.7e12&&ht<=Date.now()+6e4){st={n:(h.get('n')||'名もなき苗木').slice(0,12),t:ht};run(`「${st.n}」を引き継ぎました。\n続きから読み込みます。`)}
-else if(old&&old.t){st={n:old.n,t:old.t};const d=Math.floor((Date.now()-old.seen)/864e5);run(d>0?`おかえりなさい。${d}日のあいだも「${st.n}」は育っていました。`:`おかえりなさい。「${st.n}」は止まっていません。`)}
+else if(old&&old.t){st={n:old.n,t:old.t};const d=Math.floor((Date.now()-old.seen)/864e5);run(d>0?`おかえりなさい。\n${d}日のあいだも「${st.n}」は育っていました。`:`おかえりなさい。\n「${st.n}」は止まっていません。`)}
 </script></body></html>
