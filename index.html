@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ただいま、読み込み中。</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho-b1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zen-kaku-gothic-new/500.css">
+<style>
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+*{box-sizing:border-box;margin:0}
+body{background:#fbf9f4;color:#2b1c10;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",sans-serif;font-weight:500;line-height:1.8;text-wrap:balance;word-break:auto-phrase;min-height:100vh}
+main{max-width:440px;margin:0 auto;padding:28px 24px 56px;text-align:center}
+h1,h2,.pct{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Noto Serif CJK JP",serif;font-weight:700}
+h1{font-size:29px;letter-spacing:.05em;margin-top:22px;line-height:1.5}
+h2{font-size:22px;line-height:1.6}
+.ring{position:relative;width:min(78vw,320px);aspect-ratio:1;margin:0 auto}
+.ring canvas{position:absolute;inset:0;width:100%;height:100%}
+.sweep{-webkit-mask-image:conic-gradient(from var(--a),rgba(0,0,0,.05),#000);mask-image:conic-gradient(from var(--a),rgba(0,0,0,.05),#000);animation:t 4s linear infinite}
+@keyframes t{to{--a:360deg}}
+@media(prefers-reduced-motion:reduce){.sweep{animation:none}}
+label{display:block;margin:26px 0 8px;font-size:16px}
+input{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:1.5px solid #8a6a48;border-radius:6px;background:#fff;color:inherit;text-align:center}
+button{font:inherit;font-size:17px;width:100%;min-height:52px;border-radius:6px;border:1.5px solid #5c3517;background:#5c3517;color:#fff;margin-top:12px;cursor:pointer}
+button.o{background:transparent;color:#5c3517}
+button:focus-visible,input:focus-visible{outline:3px solid #c98b3c;outline-offset:2px}
+.pct{font-size:35px;font-variant-numeric:tabular-nums;margin-top:16px;white-space:nowrap}
+.left{font-size:17px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:#6b5138}
+#hello{white-space:pre-line;margin-bottom:10px}#msg{min-height:58px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-top:8px}
+section{border-top:1px solid #d9c8b2;margin-top:36px;padding-top:32px}
+section .ring{width:170px;margin:18px auto 12px}
+#url{font-size:13px;word-break:break-all;margin-top:12px;text-align:left}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div id="start">
+ <div class="ring"><canvas class="sweep" id="c0" aria-label="読み込み中の輪に見える年輪" role="img"></canvas></div>
+ <h1>ただいま、読み込み中。</h1><p>木が大きく育つまで、およそ50年。</p>
+ <form id="f"><label for="n">あなたの苗木に、名前をつけてください。</label>
+ <input id="n" maxlength="12" autocomplete="off" placeholder="例：のんびり"><button>読み込みをはじめる</button></form>
+</div>
+<div id="run" hidden>
+ <p id="hello"></p>
+ <div class="ring"><canvas class="sweep" id="c1"></canvas><canvas id="c2" role="img" aria-label="いま育っている年輪"></canvas></div>
+ <div class="pct" id="pct"></div><p class="left" id="left"></p><p class="note" id="end"></p>
+ <div id="msg" aria-live="polite"></div>
+ <button class="o" id="ff">▶▶ 早送り</button>
+ <section><h2>画面を閉じても、進みます。</h2><p>完了を見届けるのは、<br>あなたではないかもしれません。</p>
+ <button id="give">この木を、だれかに託す</button><p id="url" hidden></p></section>
+ <section><h2>もう、読み込みの終わりが<br>近い森があります。</h2>
+ <div class="ring"><canvas id="c4"></canvas><canvas id="c3" role="img" aria-label="つくば万博の森の年輪"></canvas></div>
+ <p><b>つくば万博の森</b>（茨城県つくば市）<br>読み込み開始 1985年<br><span id="tk"></span></p>
+ <p class="note">木が育つ目安を50年として計算しています。</p></section>
+ <section><h2>森は、だれかの<br>「いま、はじめる」で<br>できています。</h2><p>公益財団法人 森林文化協会</p></section>
+</div></main>
+<script>
+const $=i=>document.getElementById(i),Y=50;
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const W=[],E=[0];for(let i=0;i<Y;i++)W.push((1.35-.6*i/49)*(.7+.6*R()));
+const T=W.reduce((a,b)=>a+b);W.reduce((a,b)=>(E.push((a+b)/T),a+b),0);
+const K=[...Array(7)].map((_,k)=>[k+2,R()*6.28,.011/Math.pow(k+1,.8)]);
+function path(g,r,C){g.beginPath();for(let d=0;d<=360;d+=2){const a=d*Math.PI/180;let w=0;for(const[k,p,m]of K)w+=Math.cos(k*a+p+.8*r)*m;
+ const q=r*C*.94*(1-w*Math.min(1,r*1.6));g.lineTo(C+Math.cos(a)*q,C+Math.sin(a)*q)}g.closePath()}
+function draw(c,n,ghost){const S=c.width=c.height=720,C=S/2,g=c.getContext('2d');
+ if(ghost){g.strokeStyle='#8a6a48';g.lineWidth=1.6;for(let i=1;i<=Y;i++){g.globalAlpha=.6;path(g,E[i],C);g.stroke()}return}
+ const full=Math.floor(n),part=n-full;
+ const wood=i=>{const o=E[i+1],w=o-E[i];for(const[t,col]of[[0,'#6b4120'],[.28,'#a9773f'],[.55,'#d9b483']]){path(g,o-w*t,C);g.fillStyle=col;g.fill()}};
+ if(full<Y&&part>0){g.save();g.beginPath();g.moveTo(C,C);g.arc(C,C,S,-Math.PI/2,-Math.PI/2+part*2*Math.PI);g.closePath();g.clip();wood(full);g.restore()}
+ for(let i=Math.min(full,Y)-1;i>=0;i--)wood(i);
+ if(n<1){g.beginPath();g.arc(C,C,5,0,7);g.fillStyle='#6b4120';g.fill()}}
+draw($('c0'),Y);
+let st=null;
+const save=()=>{try{localStorage.setItem('mori50',JSON.stringify({...st,seen:Date.now()}))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem('mori50'))}catch(e){return null}};
+const endOf=t=>{const d=new Date(t);d.setFullYear(d.getFullYear()+Y);return d};
+const prog=now=>Math.min(1,Math.max(0,(now-st.t)/(endOf(st.t)-st.t)));
+const fmt=p=>(p*100).toFixed(9)+'%';
+function left(now){const e=endOf(st.t);if(now>=e)return'';let d=new Date(now),y=0;for(;;){const x=new Date(d);x.setFullYear(x.getFullYear()+1);if(x>e)break;d=x;y++}
+ let r=Math.floor((e-d)/1000);const p=v=>String(v).padStart(2,'0');return`残り ${y}年 ${Math.floor(r/86400)}日 ${p(Math.floor(r/3600)%24)}:${p(Math.floor(r/60)%60)}:${p(r%60)}`}
+function tick(){const now=Date.now(),p=prog(now);$('pct').textContent=fmt(p);$('left').textContent=p>=1?'読み込みが完了しました。次の1本を、どうぞ。':left(now)}
+function run(hello){$('start').hidden=true;$('run').hidden=false;$('hello').textContent=hello;
+ draw($('c1'),0,true);draw($('c2'),prog(Date.now())*Y);
+ const e=endOf(st.t);$('end').textContent=`完了予定 ${e.getFullYear()}年${e.getMonth()+1}月${e.getDate()}日`;
+ const y=Math.min(Y,new Date().getFullYear()-1985);draw($('c4'),0,true);draw($('c3'),y);$('tk').textContent=y<Y?`約${y*2}% ／ 残り およそ${Y-y}年`:'およそ50年、読み込みました。';
+ tick();setInterval(tick,100);save();window.scrollTo(0,0)}
+$('f').onsubmit=e=>{e.preventDefault();st={n:$('n').value.trim()||'名もなき苗木',t:Date.now()};run(`「${st.n}」の読み込みをはじめました。`)};
+const M=['早送りは、ありません。','押しても、木は伸びません。','いま、少し伸びました。押したからではありません。','課金しても、早くなりません。','木は、あなたを急かしません。','早くはできません。早くはじめることなら、できます。'];
+let k=0;$('ff').onclick=()=>{$('msg').textContent=M[Math.min(k++,M.length-1)]};
+$('give').onclick=async()=>{const u=location.href.split('#')[0]+'#'+new URLSearchParams({n:st.n,t:st.t,h:1});$('url').hidden=false;
+ let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
+ $('url').textContent=(ok?'リンクをコピーしました。託したい人に送ってください。 ':'このリンクを、託したい人に送ってください。 ')+u};
+const h=new URLSearchParams(location.hash.slice(1)),ht=+h.get('t'),old=load();
+if(ht>1.7e12&&ht<=Date.now()+6e4){st={n:(h.get('n')||'名もなき苗木').slice(0,12),t:ht};run(`「${st.n}」を引き継ぎました。\n続きから読み込みます。`)}
+else if(old&&old.t){st={n:old.n,t:old.t};const d=Math.floor((Date.now()-old.seen)/864e5);run(d>0?`おかえりなさい。${d}日のあいだも「${st.n}」は育っていました。`:`おかえりなさい。「${st.n}」は止まっていません。`)}
+</script></body></html>
